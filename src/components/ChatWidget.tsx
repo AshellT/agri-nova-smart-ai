@@ -312,7 +312,10 @@ const ChatWidget = () => {
   };
 
   const speakText = async (text: string) => {
-    if (!ttsEnabled) return;
+    if (!ttsEnabled) {
+      console.log('TTS is disabled, not speaking');
+      return;
+    }
     
     // Stop any current speech
     if (speechSynthesis.current) {
@@ -346,12 +349,18 @@ const ChatWidget = () => {
         utterance.voice = preferredVoice;
       }
       
-      utterance.onstart = () => setIsSpeaking(true);
+      utterance.onstart = () => {
+        if (ttsEnabled) {
+          setIsSpeaking(true);
+        }
+      };
       utterance.onend = () => setIsSpeaking(false);
       utterance.onerror = () => setIsSpeaking(false);
       
       speechSynthesis.current = utterance;
-      window.speechSynthesis.speak(utterance);
+      if (ttsEnabled) {
+        window.speechSynthesis.speak(utterance);
+      }
     }
   };
 
@@ -363,10 +372,21 @@ const ChatWidget = () => {
   };
 
   const toggleTTS = () => {
-    setTtsEnabled(!ttsEnabled);
-    if (isSpeaking) {
+    const newTtsEnabled = !ttsEnabled;
+    setTtsEnabled(newTtsEnabled);
+    
+    // If disabling TTS, stop any current speech
+    if (!newTtsEnabled && isSpeaking) {
       stopSpeaking();
     }
+    
+    // Show toast notification
+    toast({
+      title: newTtsEnabled ? "Text-to-Speech Enabled" : "Text-to-Speech Disabled",
+      description: newTtsEnabled 
+        ? "AI responses will now be spoken aloud" 
+        : "AI responses will be text-only",
+    });
   };
 
   const startListening = () => {
@@ -428,7 +448,11 @@ const ChatWidget = () => {
       
       // Auto-speak the AI response if TTS is enabled
       if (ttsEnabled) {
-        setTimeout(() => speakText(aiResponse), 500);
+        setTimeout(() => {
+          if (ttsEnabled) { // Double-check in case user toggled during processing
+            speakText(aiResponse);
+          }
+        }, 500);
       }
     } catch (error) {
       console.error("Error getting AI response:", error);
@@ -491,7 +515,7 @@ const ChatWidget = () => {
                 variant="ghost"
                 size="icon"
                 onClick={toggleTTS}
-                className="text-primary-foreground hover:bg-card/20"
+                className={`text-primary-foreground hover:bg-card/20 ${!ttsEnabled ? 'bg-red-500/20' : ''}`}
                 title={ttsEnabled ? "Disable Text-to-Speech" : "Enable Text-to-Speech"}
               >
                 {ttsEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -501,7 +525,7 @@ const ChatWidget = () => {
                   variant="ghost"
                   size="icon"
                   onClick={stopSpeaking}
-                  className="text-primary-foreground hover:bg-card/20"
+                  className="text-primary-foreground hover:bg-card/20 bg-red-500/20"
                   title="Stop Speaking"
                 >
                   <X className="h-4 w-4" />
@@ -512,6 +536,7 @@ const ChatWidget = () => {
               size="icon"
                 onClick={closeChat}
               className="text-primary-foreground hover:bg-card/20"
+                title="Close Chat"
             >
               <X className="h-5 w-5" />
             </Button>
