@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 145 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 145 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 145 50% 15%;
+
+    --primary: 145 70% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 40% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 40 20% 90%;
+    --muted-foreground: 145 30% 35%;
+
+    --accent: 95 75% 50%;
+    --accent-foreground: 145 50% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 20% 85%;
+    --input: 145 20% 85%;
+    --ring: 145 70% 25%;
+
+    --radius: 0.75rem;
+
+    /* Custom AgriNova tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(145 70% 25%) 0%, hsl(95 75% 50%) 100%);
+    --gradient-earth: linear-gradient(180deg, hsl(30 40% 45%) 0%, hsl(145 70% 25%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(40 20% 97%) 0%, hsl(95 75% 95%) 100%);
+    
+    --shadow-soft: 0 4px 20px -4px hsl(145 70% 25% / 0.15);
+    --shadow-glow: 0 0 30px hsl(95 75% 50% / 0.3);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 145 50% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 145 40% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 145 40% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 95 75% 50%;
+    --primary-foreground: 145 50% 8%;
+
+    --secondary: 30 40% 35%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 145 30% 20%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 95 75% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 30% 25%;
+    --input: 145 30% 25%;
+    --ring: 95 75% 50%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(145 70% 20%) 0%, hsl(95 75% 40%) 100%);
+    --gradient-earth: linear-gradient(180deg, hsl(30 40% 30%) 0%, hsl(145 70% 20%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(145 50% 8%) 0%, hsl(145 40% 12%) 100%);
+    
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px hsl(95 75% 50% / 0.25);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-earth {
+    background: var(--gradient-earth);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
