@@ -39,19 +39,17 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleContactSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission delay
-    setTimeout(() => {
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for reaching out. We'll get back to you within 24 hours.",
-        variant: "default"
-      });
-      setContactForm({ name: "", email: "", message: "" });
-      setIsSubmitting(false);
-    }, 2000);
+    // Show immediate feedback
+    toast({
+      title: "Sending Message...",
+      description: "Please wait while we send your message.",
+      variant: "default"
+    });
+    
+    // Let the form submit naturally to FormSubmit.co
+    // The form will redirect to the _next URL after successful submission
   };
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
@@ -240,7 +238,7 @@ const Contact = () => {
                   >
                     {/* Hidden fields for FormSubmit.co */}
                     <input type="hidden" name="_subject" value="New Contact Form Submission - AgriNova ZW" />
-                    <input type="hidden" name="_next" value="https://agrinova-zw.vercel.app/contact" />
+                    <input type="hidden" name="_next" value="http://localhost:8080/contact" />
                     <input type="hidden" name="_captcha" value="false" />
                     <input type="hidden" name="_template" value="table" />
 
