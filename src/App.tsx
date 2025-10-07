@@ -11,6 +11,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import AIInAction from "./pages/AIInAction";
 import AIForFarmers from "./pages/AIForFarmers";
+import TestAI from "./pages/TestAI";
 import DataInsights from "./pages/DataInsights";
 import Community from "./pages/Community";
 import News from "./pages/News";
@@ -35,6 +36,7 @@ const App = () => (
                 <Route path="/about" element={<About />} />
                 <Route path="/ai-in-action" element={<AIInAction />} />
                 <Route path="/ai-for-farmers" element={<AIForFarmers />} />
+                <Route path="/test-ai" element={<TestAI />} />
                 <Route path="/data-insights" element={<DataInsights />} />
                 <Route path="/community" element={<Community />} />
                 <Route path="/news" element={<News />} />

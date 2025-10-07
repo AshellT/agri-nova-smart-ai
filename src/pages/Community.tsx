@@ -63,7 +63,7 @@ const Community = () => {
   const communityStories = [
     {
       id: 1,
-      name: "Tendai from Masvingo",
+      name: "Tinotenda from Masvingo",
       story: "Used an AI soil app to improve maize yields by 20%",
       image: gallery1,
       location: "Masvingo, Zimbabwe",
@@ -75,7 +75,7 @@ const Community = () => {
     },
     {
       id: 2,
-      name: "Lerato in Bulawayo",
+      name: "Ashell in Bulawayo",
       story: "Built a home sensor to track soil moisture using recycled parts",
       image: gallery2,
       location: "Bulawayo, Zimbabwe",
@@ -87,7 +87,7 @@ const Community = () => {
     },
     {
       id: 3,
-      name: "Chipo from Mutare",
+      name: "Kimberly from Mutare",
       story: "Implemented AI weather predictions and saved crops from unexpected drought",
       image: gallery3,
       location: "Mutare, Zimbabwe",

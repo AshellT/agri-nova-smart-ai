@@ -13,18 +13,21 @@ The chat widget now supports real AI responses using the Hugging Face Inference 
 
 ### 🔧 **Step 2: Configure Your Environment**
 
-#### **Option A: Use the Setup Script (Recommended)**
-```bash
-npm run setup-ai
-```
-This will guide you through the setup process automatically.
+✅ **API Key Already Configured!** Your Hugging Face API key is already set up in `.env.local`.
 
-#### **Option B: Manual Setup**
-1. **Copy the template**: `cp env-template.txt .env.local`
-2. **Edit `.env.local`** and replace `your_token_here` with your actual API key
-3. **Save the file**
+**To verify it's working:**
+1. **Open the browser console** (F12)
+2. **Look for the environment test logs** when the page loads
+3. **Test the chat widget** - it should now use real AI responses
 
-### 🚀 **Step 3: Restart Your Development Server**
+**If you need to update the API key:**
+1. **Edit `.env.local`** and update `VITE_HUGGINGFACE_API_KEY`
+2. **Restart your dev server**:
+   ```bash
+   npm run dev
+   ```
+
+### 🚀 **Step 3: Test Your Setup**
 
 ```bash
 npm run dev

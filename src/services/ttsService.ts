@@ -23,32 +23,9 @@ export class TTSService {
    */
   async textToSpeech(text: string, options: TTSOptions = {}): Promise<Blob | null> {
     try {
-      const response = await fetch(
-        `${this.baseUrl}/neuphonic/neutts-air`,
-        {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${this.apiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            inputs: text,
-            parameters: {
-              voice: options.voice || 'default',
-              speed: options.speed || 1.0,
-              pitch: options.pitch || 1.0,
-              volume: options.volume || 0.8,
-            },
-          }),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`TTS API error: ${response.status}`);
-      }
-
-      const audioBlob = await response.blob();
-      return audioBlob;
+      // Use browser TTS directly for now (Hugging Face TTS models not working)
+      this.fallbackTTS(text, options);
+      return null;
     } catch (error) {
       console.error('TTS Service Error:', error);
       return null;
@@ -151,5 +128,5 @@ export class TTSService {
 
 // Export singleton instance
 export const ttsService = new TTSService(
-  import.meta.env.VITE_HUGGINGFACE_API_KEY || 'hf_your_token_here'
+  import.meta.env.VITE_HUGGINGFACE_API_KEY || ''
 );
